@@ -1,0 +1,38 @@
+package com.tap.servlets;
+
+
+import java.io.IOException;
+import java.util.List;
+
+import com.tap.daoimpl.RestaurantDAOImpl;
+import com.tap.model.Restaurant;
+
+import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+@WebServlet("/homeServlet")
+public class HomeServlet extends HttpServlet {
+	
+	@Override
+	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+
+		
+			RestaurantDAOImpl r=new RestaurantDAOImpl();
+			List<Restaurant> RestaurantList=r.getAllRestaurant();
+		
+			
+			
+			req.setAttribute("AllRestaurants", RestaurantList);
+			
+			RequestDispatcher rd=req.getRequestDispatcher("LoginHome.jsp");
+			rd.forward(req, resp);
+			
+			
+		
+		
+		
+	}
+}
